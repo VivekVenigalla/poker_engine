@@ -1,8 +1,9 @@
 #include <iostream>
-#include "../include/poker_engine/core.hpp"
+#include "../include/poker_engine/types.hpp"
+#include <iostream>
 
 int main() {
-    std::cout << "Testing..." << std::endl;
-    std::cout << "The sum of 2 and 3 is " << addTwoNumbers(2, 3) << std::endl;
-    return 0;
+    Card check{32};
+    std::cout << "Running main..." << std::endl;
+    std::cout << check.getValue() << std::endl;
 } // main
