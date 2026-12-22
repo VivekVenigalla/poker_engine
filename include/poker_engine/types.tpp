@@ -1,3 +1,6 @@
+#include <random>
+#include <algorithm>
+
 // ----------- DECK METHODS WITH TEMPLATE -------------
 
 template <strictly_derived_from<Card> DerivedCardClass>
@@ -23,4 +26,17 @@ void Deck<DerivedCardClass>::reset() {
 }
 
 template <strictly_derived_from<Card> DerivedCardClass>
-void Deck<DerivedCardClass>::shuffle() {return; }
+void Deck<DerivedCardClass>::shuffle() {
+    std::random_device rd; // create random seed generator
+    // rd() generates the random seed
+    // mt19337 uses the seed to generate a random number
+    std::mt19937 gen(rd());
+
+    // shuffle the deck
+    std::shuffle(this->m_deck.begin(), this->m_deck.end(), gen);
+}
+
+template <strictly_derived_from<Card> DerivedCardClass>
+void Deck<DerivedCardClass>::shuffle(std::mt19937& generator) {
+    std::shuffle(this->m_deck.begin(), this->m_deck.end(), generator);
+}

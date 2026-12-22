@@ -8,7 +8,11 @@ int main() {
     for (int i = 0 ; i < 52; i++) {
         std::cout << example.m_deck[i].toString() << std::endl;
     }
-    
+    // shuffle deck
+    example.shuffle();
+    for (int i = 0 ; i < 52; i++) {
+        std::cout << example.m_deck[i].toString() << std::endl;
+    }
     std::cout << "Main finished. Terminating...";
     return 0;
 } // main
