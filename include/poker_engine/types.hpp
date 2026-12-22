@@ -2,6 +2,7 @@
 
 #include <string>
 #include <cstdint>
+#include <vector>
 
 // the deck operates using the std::uint_64t
 // each card is represented as a uint_64t object
@@ -14,7 +15,7 @@ struct Card {
   // index 13-25 : diamonds
   // index 26-38 : spades
   // index 39-51 : hearts
-    std::uint64_t bitmask;
+    std::uint64_t m_bitmask;
 
     /**
      * @brief Create a Card object.
@@ -25,7 +26,7 @@ struct Card {
      * @returns Card reference
      * @throws std::out_of_bounds exception if bit_position is invalid.
      */
-    Card(int bit_position);
+    Card(const unsigned int& bit_position);
 
     /**
      * @brief Get the string representation of the card.
@@ -42,10 +43,13 @@ struct Card {
 
 // Decks will always contain 52 cards(change if needed later)
 struct Deck {
-    std::size_t deckSize;
+    std::size_t m_deckSize;
+    std::vector<Card> m_deck;
 
-    Card deck[52];
+    // Deck constructor(no documentation required) which calls reset
+    Deck(const unsigned int& deckSize);
 
     void reset();
+
     void shuffle();
 };
