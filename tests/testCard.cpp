@@ -3,11 +3,11 @@
 #include <stdexcept>
 
 TEST(CardTest, CardToStringSimpleTest) {
-    Card check(12);
+    FrenchSuitedCard check(12);
     EXPECT_EQ(check.toString(), "K of clubs");
 }
 
 // Test if invalid indices give a out of bounds exception
 TEST(CardTest, CardCostructorExceptionHandling) {
-    EXPECT_THROW(Card(65), std::out_of_range);
+    EXPECT_THROW(FrenchSuitedCard(65), std::out_of_range);
 }

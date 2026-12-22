@@ -17,7 +17,7 @@ Card::Card(const unsigned int& bit_position) {
     this->m_bitmask |= (1ULL << bit_position);
 }
 
-auto Card::toString() const -> std::string {
+auto FrenchSuitedCard::toString() const -> std::string {
     std::string face;
 
     // get the index of teh switched on bit
@@ -59,26 +59,3 @@ auto Card::toString() const -> std::string {
     return face;
 }
 
-// ----------- DECK METHODS -------------
-
-Deck::Deck(const unsigned int& deckSize) : m_deckSize(deckSize) {
-    if (deckSize > 64) {
-        throw std::out_of_range("Deck Size cannot be larger than 64");
-    } // if error handling for out of range
-
-    // if deck size is valid reset the deck
-    this->reset();
-}
-
-
-void Deck::reset() {
-    this->m_deck.clear(); // clear all elements
-    this->m_deck.reserve(this->m_deckSize); // reserve m_deckSize Card elemens worth of space
-
-    // emplace elements back
-    for (std::size_t i = 0; i < this->m_deckSize; i++) {
-        this->m_deck.emplace_back(i);
-    } // for
-
-}
-void Deck::shuffle() {return; }
