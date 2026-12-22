@@ -3,18 +3,23 @@
 #include <bit>
 #include <iostream>
 
-Card::Card(int a) {
+
+Card::Card(const int& bit_position) {
+
     this->bitmask = 0;
-    this->bitmask |= (1ULL << a);
+    // switch on the bit_position bit
+    this->bitmask |= (1ULL << bit_position);
 }
 
-auto Card::getValue() const -> std::string {
+auto Card::toString() const -> std::string {
     std::string face;
 
+    // get the index of teh switched on bit
     const int idx = static_cast<int>(std::countr_zero(this->bitmask));
     const int rank = (idx) % 13;
-    std::cout << std::countr_zero(this->bitmask) << " check" << std::endl;
     const int suit = idx / 13;
+
+    // handle special cases(face cards) to determine rank
     switch (rank) {
     case 0:
         face += "A of ";
@@ -38,6 +43,8 @@ auto Card::getValue() const -> std::string {
     static constexpr std::array<std::string_view, 4> suits = {
         "clubs", "diamonds", "spades", "diamonds"
     };
+
+    // append the suit to teh value
     face += suits[suit];
     return face;
 }
