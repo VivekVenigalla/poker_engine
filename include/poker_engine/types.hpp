@@ -15,7 +15,9 @@ struct Card {
   // index 26-38 : spades
   // index 39-51 : hearts
     std::uint64_t bitmask;
-    
+
+    // constructor
+    Card(int a);
     auto getValue() const -> std::string;
 };
 

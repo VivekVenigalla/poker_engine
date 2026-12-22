@@ -1,11 +1,20 @@
 #include "../include/poker_engine/types.hpp"
-#include <unordered_map>
+#include <array>
 #include <bit>
+#include <iostream>
+
+Card::Card(int a) {
+    this->bitmask = 0;
+    this->bitmask |= (1ULL << a);
+}
 
 auto Card::getValue() const -> std::string {
     std::string face;
-    std::uint8_t idx = static_cast<uint8_t>(std::countr_zero(this->bitmask));
-    std::uint8_t rank = idx % 13;
+
+    const int idx = static_cast<int>(std::countr_zero(this->bitmask));
+    const int rank = (idx) % 13;
+    std::cout << std::countr_zero(this->bitmask) << " check" << std::endl;
+    const int suit = idx / 13;
     switch (rank) {
     case 0:
         face += "A of ";
@@ -20,16 +29,16 @@ auto Card::getValue() const -> std::string {
         face += "K of ";
         break;
     default:
-        face += rank;
+        face += std::to_string(rank + 1);
         face += " of ";
         break;
     }
     
-    // suit hashmap lookup
-    std::unordered_map<std::uint8_t, std::string> suits = {
-        {0, "clubs"}, {1, "diamonds"}, {2, "spades"}, {3, "diamonds"}};
-    // we know that every 13 indices is a suit, so first detect where the 0 is
-    face += suits[idx / 13];
+    // suit array with O(1) lookup with index
+    static constexpr std::array<std::string_view, 4> suits = {
+        "clubs", "diamonds", "spades", "diamonds"
+    };
+    face += suits[suit];
     return face;
 }
 

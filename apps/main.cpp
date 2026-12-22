@@ -3,7 +3,7 @@
 #include <iostream>
 
 int main() {
-    Card check{32};
+    Card check(26);
     std::cout << "Running main..." << std::endl;
     std::cout << check.getValue() << std::endl;
 } // main
