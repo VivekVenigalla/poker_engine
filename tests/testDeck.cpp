@@ -3,13 +3,13 @@
 #include <stdexcept>
 
 TEST(DeckTest, CardToStringSimpleTest) {
-    Deck<FrenchSuitedCard> check(52);
+    poker::Deck<poker::FrenchSuitedCard> check(52);
     EXPECT_EQ(check.m_deck.at(4).toString(), "5 of clubs");
 }
 
 // Test if invalid indices give a out of bounds exception
 TEST(DeckTest, DeckConstructorExceptionHandling) {
-    EXPECT_THROW(Deck<FrenchSuitedCard>(65), std::out_of_range);
+    EXPECT_THROW(poker::Deck<poker::FrenchSuitedCard>(65), std::out_of_range);
 }
 
 // Test if rng is deterministic with set seed
@@ -21,8 +21,8 @@ TEST(DeckTest, DeckShuffleDeterminnistic) {
     std::mt19937 gen2(seed);
 
     // create the decks
-    Deck<FrenchSuitedCard> deck1(52);
-    Deck<FrenchSuitedCard> deck2(52);
+    poker::Deck<poker::FrenchSuitedCard> deck1(52);
+    poker::Deck<poker::FrenchSuitedCard> deck2(52);
 
     // shuffle the decks
     deck1.shuffle(gen1);

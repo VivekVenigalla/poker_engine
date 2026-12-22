@@ -3,7 +3,7 @@
 #include <iostream>
 
 int main() {
-    Deck<FrenchSuitedCard> example(52);
+    poker::Deck<poker::FrenchSuitedCard> example(52);
     std::cout << "Running main..." << std::endl;
     for (int i = 0 ; i < 52; i++) {
         std::cout << example.m_deck[i].toString() << std::endl;

@@ -4,58 +4,60 @@
 #include <iostream>
 #include <stdexcept>
 
-// ----------- CARD METHODS -------------
+namespace poker {
+    // ----------- CARD METHODS -------------
 
-Card::Card(const unsigned int& bit_position) {
+    Card::Card(const unsigned int& bit_position) {
 
-    if (bit_position > 63) {
-        throw std::out_of_range("Invalid bit position. Must be between 0 and 63");
-    } // if
+        if (bit_position > 63) {
+            throw std::out_of_range("Invalid bit position. Must be between 0 and 63");
+        } // if
 
-    this->m_bitmask = 0;
-    // switch on the bit_position bit
-    this->m_bitmask |= (1ULL << bit_position);
-}
-
-auto FrenchSuitedCard::toString() const -> std::string {
-    std::string face;
-
-    // get the index of teh switched on bit
-    const std::uint8_t idx = static_cast<std::uint8_t>(std::countr_zero(this->m_bitmask));
-    if (idx > 63) {
-        throw std::out_of_range("Invalid bit position switched on. Please check constructor");
+        this->m_bitmask = 0;
+        // switch on the bit_position bit
+        this->m_bitmask |= (1ULL << bit_position);
     }
 
-    const std::uint8_t rank = (idx) % 13;
-    const std::uint8_t suit = idx / 13;
+    auto FrenchSuitedCard::toString() const -> std::string {
+        std::string face;
 
-    // handle special cases(face cards) to determine rank
-    switch (rank) {
-    case 0:
-        face += "A of ";
-        break;
-    case 10:
-        face += "J of ";
-        break;
-    case 11:
-        face += "Q of ";
-        break;
-    case 12:
-        face += "K of ";
-        break;
-    default:
-        face += std::to_string(rank + 1);
-        face += " of ";
-        break;
+        // get the index of teh switched on bit
+        const std::uint8_t idx = static_cast<std::uint8_t>(std::countr_zero(this->m_bitmask));
+        if (idx > 63) {
+            throw std::out_of_range("Invalid bit position switched on. Please check constructor");
+        }
+
+        const std::uint8_t rank = (idx) % 13;
+        const std::uint8_t suit = idx / 13;
+
+        // handle special cases(face cards) to determine rank
+        switch (rank) {
+        case 0:
+            face += "A of ";
+            break;
+        case 10:
+            face += "J of ";
+            break;
+        case 11:
+            face += "Q of ";
+            break;
+        case 12:
+            face += "K of ";
+            break;
+        default:
+            face += std::to_string(rank + 1);
+            face += " of ";
+            break;
+        }
+        
+        // suit array with O(1) lookup with index
+        static constexpr std::array<std::string_view, 4> suits = {
+            "clubs", "diamonds", "spades", "diamonds"
+        };
+
+        // append the suit to teh value
+        face += suits[suit];
+        return face;
     }
-    
-    // suit array with O(1) lookup with index
-    static constexpr std::array<std::string_view, 4> suits = {
-        "clubs", "diamonds", "spades", "diamonds"
-    };
-
-    // append the suit to teh value
-    face += suits[suit];
-    return face;
 }
 
