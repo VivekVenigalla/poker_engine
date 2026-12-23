@@ -1,5 +1,7 @@
 #include <random>
 #include <algorithm>
+#include <vector>
+#include <iterator>
 
 namespace poker {
     // ----------- DECK METHODS WITH TEMPLATE -------------
@@ -44,4 +46,24 @@ namespace poker {
         this->reset();
         std::shuffle(this->m_deck.begin(), this->m_deck.end(), generator);
     }
+
+    template <strictly_derived_from<Card> DerivedCardClass>
+    auto Deck<DerivedCardClass>::deal(std::size_t& numCards) -> std::vector<DerivedCardClass> {
+        // check if numCards is valud
+        if (numCards > this->m_deck.size()) {
+            throw std::out_of_range("Invalid numCards ; numCards is greater than deckSize");
+        } // if
+
+        // create vector and move elements
+        std::vector<DerivedCardClass> returnVector(
+            std::make_move_iterator(this->m_deck.begin()),
+            std::make_move_iterator(this->m_deck.begin() + numCards)
+        );
+
+        // remove elements from m_deck
+        this->m_deck.erase(this->m_deck.begin(), this->m_deck.begin() + numCards);
+
+        return returnVector;
+    }
+
 } // poker

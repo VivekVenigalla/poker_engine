@@ -3,13 +3,13 @@
 #include <stdexcept>
 
 TEST(DeckTest, CardToStringSimpleTest) {
-    poker::Deck<poker::FrenchSuitedCard> check(52);
+    poker::Deck<> check(52);
     EXPECT_EQ(check.m_deck.at(4).toString(), "5 of clubs");
 }
 
 // Test if invalid indices give a out of bounds exception
 TEST(DeckTest, DeckConstructorExceptionHandling) {
-    EXPECT_THROW(poker::Deck<poker::FrenchSuitedCard>(65), std::out_of_range);
+    EXPECT_THROW(poker::Deck<>(65), std::out_of_range);
 }
 
 // Test if rng is deterministic with set seed
@@ -21,8 +21,8 @@ TEST(DeckTest, DeckShuffleDeterminnistic) {
     std::mt19937 gen2(seed);
 
     // create the decks
-    poker::Deck<poker::FrenchSuitedCard> deck1(52);
-    poker::Deck<poker::FrenchSuitedCard> deck2(52);
+    poker::Deck<> deck1(52);
+    poker::Deck<> deck2(52);
 
     // shuffle the decks
     deck1.shuffle(gen1);
@@ -32,7 +32,7 @@ TEST(DeckTest, DeckShuffleDeterminnistic) {
 
 // Test if the shuffling is fair(every card has a equal chance to be the first)
 TEST(DeckTest, DeckFairShuffle) {
-    poker::Deck<poker::FrenchSuitedCard> deck(52);
+    poker::Deck<> deck(52);
     std::random_device rng;
     std::mt19937 gen(rng());
     std::uint64_t freq[52] = {}; // set all elements to 0
@@ -53,4 +53,35 @@ TEST(DeckTest, DeckFairShuffle) {
     for(std::uint64_t temp : freq) {
         EXPECT_NEAR(temp, 10000, 1000);
     }
+}
+
+// Test dealing cards
+TEST(DeckTest, DeckDealing) {
+    poker::Deck<> deck(52);
+
+    deck.shuffle();
+    // expected values
+    poker::FrenchSuitedCard firstCard = deck.m_deck.at(0);
+    poker::FrenchSuitedCard secondCard = deck.m_deck.at(1);
+    std::size_t numCards = 1;
+    
+    std::vector<poker::FrenchSuitedCard> dealtCard = deck.deal(numCards);
+    
+    EXPECT_EQ(dealtCard.size(), 1);
+    EXPECT_EQ(dealtCard.at(0), firstCard);
+    EXPECT_EQ(deck.m_deck.size(), 51);
+    EXPECT_EQ(deck.m_deck.at(0), secondCard);
+}
+
+TEST(DeckTest, DeckDealingExceptionHandling) {
+    poker::Deck<> deck(52);
+    std::size_t numCards = 53;
+
+    deck.shuffle();
+    EXPECT_THROW(deck.deal(numCards), std::out_of_range);
+
+    numCards = 52;
+    deck.deal(numCards);
+    numCards = 1;
+    EXPECT_THROW(deck.deal(numCards), std::out_of_range);
 }

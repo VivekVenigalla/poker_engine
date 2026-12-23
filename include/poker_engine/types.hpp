@@ -9,7 +9,7 @@
 
 namespace poker {
 
-  
+
   // the deck operates using the std::uint_64t
   // each card is represented as a uint_64t object
   // since the object is 64 bits long, it can easily accomodate all 52 cards
@@ -76,7 +76,7 @@ namespace poker {
 
 
   // below ensure that the generic derives card but is not card itself
-  template <strictly_derived_from<Card> DerivedCardClass>
+  template <strictly_derived_from<Card> DerivedCardClass = FrenchSuitedCard>
   struct Deck {
       std::size_t m_deckSize;
       std::vector<DerivedCardClass> m_deck;
@@ -104,6 +104,16 @@ namespace poker {
        * @param generator Reference to the generator to determine random number(allows for reproducibility)
        */
       void shuffle(std::mt19937& generator);
+
+      /**
+       * @brief Deal out numCards cards.
+       * 
+       * Pop cards out of m_deck and return those cards in that order.
+       * 
+       * @param numCards How many cards to deal.
+       * @returns std::vector reference of DerivedCardClass objects.
+       */
+      auto deal(std::size_t& numCards) -> std::vector<DerivedCardClass>;
 
       // operators
       virtual auto operator==(const Deck& other) const -> bool {
