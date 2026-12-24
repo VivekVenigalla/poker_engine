@@ -2,6 +2,12 @@
 #include "poker_engine/types.hpp"
 #include <stdexcept>
 
+TEST(DeckTest, DeckConstructorDefaultArgument) {
+    poker::Deck<> deck1;
+    poker::Deck<> deck2(52);
+    EXPECT_EQ(deck1, deck2);
+}
+
 TEST(DeckTest, CardToStringSimpleTest) {
     poker::Deck<> check(52);
     EXPECT_EQ(check.m_deck.at(4).toString(), "5 of clubs");

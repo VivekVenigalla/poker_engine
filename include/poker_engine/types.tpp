@@ -48,7 +48,7 @@ namespace poker {
     }
 
     template <strictly_derived_from<Card> DerivedCardClass>
-    auto Deck<DerivedCardClass>::deal(std::size_t& numCards) -> std::vector<DerivedCardClass> {
+    auto Deck<DerivedCardClass>::deal(std::size_t numCards) -> std::vector<DerivedCardClass> {
         // check if numCards is valud
         if (numCards > this->m_deck.size()) {
             throw std::out_of_range("Invalid numCards ; numCards is greater than deckSize");

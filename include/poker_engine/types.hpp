@@ -82,7 +82,7 @@ namespace poker {
       std::vector<DerivedCardClass> m_deck;
 
       // Deck constructor(no documentation required) which calls reset
-      Deck(const unsigned int& deckSize);
+      Deck(const unsigned int& deckSize = 52);
 
       /**
        * @brief Reset the deck
@@ -113,7 +113,7 @@ namespace poker {
        * @param numCards How many cards to deal.
        * @returns std::vector reference of DerivedCardClass objects.
        */
-      auto deal(std::size_t& numCards) -> std::vector<DerivedCardClass>;
+      auto deal(std::size_t numCards) -> std::vector<DerivedCardClass>;
 
       // operators
       virtual auto operator==(const Deck& other) const -> bool {
